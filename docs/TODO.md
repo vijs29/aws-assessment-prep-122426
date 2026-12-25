@@ -14,3 +14,5 @@
 - Thank-you email to Kyle: draft not sent.
 - Resume edits after the interview: confirm the master filename first.
 - Idea Library brief and database accelerator build.
+
+- Back pocket: after the online assessment is cleared, Vijay uploads his STAR stories to this repo.
