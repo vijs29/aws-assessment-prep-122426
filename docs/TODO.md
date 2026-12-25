@@ -16,3 +16,5 @@
 - Idea Library brief and database accelerator build.
 
 - Back pocket: after the online assessment is cleared, Vijay uploads his STAR stories to this repo.
+
+- 2026-12-24 note: the items above about invented customer situations and the ranking order are superseded by D2-D4 and D9-D11. Kept for reference, not deleted.
