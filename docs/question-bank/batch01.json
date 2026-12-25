@@ -16,7 +16,7 @@
     "application-migration-service",
     "rehost"
    ],
-   "stem": "You are a consultant at a customer. The customer runs 40 application servers in its own data center. It must leave the data center within six months. The applications will not be changed. The business accepts a short outage only during one planned weekend. The team will use AWS Transform MGN (formerly AWS Application Migration Service) to move the servers as they are. Rank these five actions in the order they must be finished, first to last.",
+   "stem": "You are a consultant at a customer. The customer runs 40 application servers in its own data center. It must leave the data center within six months. The applications will not be changed. The target network is designed from the move groups, and the service's own replication and launch settings are already set up. The business accepts a short outage only during one planned weekend. The team will use AWS Transform MGN (formerly AWS Application Migration Service) to move the servers as they are. Rank these five actions in the order they must be finished, first to last.",
    "options": [
     {
      "key": "A",
@@ -266,7 +266,7 @@
     "aurora",
     "oracle"
    ],
-   "stem": "You are a consultant at a customer. The customer is moving an on-premises Oracle database to Amazon Aurora PostgreSQL. The application can stop for only a short time during the final switch. Rank these five actions from first to last.",
+   "stem": "You are a consultant at a customer. The customer is moving an on-premises Oracle database to Amazon Aurora PostgreSQL. The application can stop for only a short time during the final switch. Rank these five actions from first to last. Other preparation, such as setting up the source and the DMS endpoints, is already done. Secondary indexes, foreign keys and triggers are added later and are not part of this ranking.",
    "options": [
     {
      "key": "A",
@@ -274,7 +274,7 @@
     },
     {
      "key": "B",
-     "text": "Create the converted schema in the Aurora PostgreSQL target."
+     "text": "Create the converted tables and primary keys in the Aurora PostgreSQL target."
     },
     {
      "key": "C",
@@ -298,7 +298,7 @@
      "E"
     ]
    },
-   "rationale": "AWS splits a heterogeneous migration into schema conversion first, then data migration. The schema is created in the target before DMS copies data. A full load with ongoing change capture keeps the target in sync, the data is validated, and the cutover comes last.",
+   "rationale": "AWS splits a heterogeneous migration into schema conversion first, then data migration. The converted tables and primary keys are created in the target before DMS copies data. AWS says to add secondary indexes after the full load, foreign keys after the cached changes are applied, and triggers before the application cutover, so those are outside this ranking. A full load with ongoing change capture keeps the target in sync, the data is validated, and the cutover comes last.",
    "sources": [
     {
      "title": "AWS Database Blog: Oracle to Aurora PostgreSQL",
@@ -311,6 +311,10 @@
     {
      "title": "Prescriptive Guidance: on-premises Oracle to Aurora PostgreSQL",
      "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/patterns/migrate-data-from-an-on-premises-oracle-database-to-aurora-postgresql.html"
+    },
+    {
+     "title": "When can I add secondary objects to a target database during AWS DMS migration?",
+     "url": "https://aws.amazon.com/premiumsupport/knowledge-center/dms-secondary-objects-target/"
     }
    ]
   },
@@ -678,11 +682,11 @@
    "options": [
     {
      "key": "A",
-     "text": "Refactor"
+     "text": "Relocate"
     },
     {
      "key": "B",
-     "text": "Relocate"
+     "text": "Refactor"
     },
     {
      "key": "C",
@@ -694,7 +698,7 @@
     }
    ],
    "answer": {
-    "key": "B"
+    "key": "A"
    },
    "rationale": "AWS describes relocate as moving infrastructure from one environment to another when the cloud has equivalent mappings, for example moving a VMware software-defined data center to VMware Cloud on AWS. Refactor changes the application, repurchase replaces it with another product, and retire turns it off.",
    "sources": [
@@ -774,7 +778,7 @@
     },
     {
      "key": "B",
-     "text": "A gateway VPC endpoint for Amazon S3."
+     "text": "An internet gateway attached to the private subnet."
     },
     {
      "key": "C",
@@ -782,11 +786,11 @@
     },
     {
      "key": "D",
-     "text": "An internet gateway attached to the private subnet."
+     "text": "A gateway VPC endpoint for Amazon S3."
     }
    ],
    "answer": {
-    "key": "B"
+    "key": "D"
    },
    "rationale": "Gateway VPC endpoints give connectivity to S3 and DynamoDB without an internet gateway or NAT device, and AWS states there is no additional charge for gateway endpoints. Interface endpoints for S3 work too, but they have an hourly charge and a per-GB data-processing charge.",
    "sources": [
@@ -870,11 +874,11 @@
     },
     {
      "key": "B",
-     "text": "Failover routing with a health check on the primary record."
+     "text": "Geolocation routing by user country."
     },
     {
      "key": "C",
-     "text": "Geolocation routing by user country."
+     "text": "Failover routing with a health check on the primary record."
     },
     {
      "key": "D",
@@ -882,7 +886,7 @@
     }
    ],
    "answer": {
-    "key": "B"
+    "key": "C"
    },
    "rationale": "Failover routing sends traffic to a resource when it is healthy, and to a different resource when the first is unhealthy. It is how Route 53 is configured for active-passive failover. The health check on the primary record is what triggers the switch.",
    "sources": [

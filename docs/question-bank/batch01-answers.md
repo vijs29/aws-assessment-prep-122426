@@ -1,8 +1,10 @@
-# Question bank — batch 1: answers, reasoning and AWS sources
+# Question bank — batch 1 (CL-0001 to CL-0025): answers, reasoning and AWS sources
 
 Checked against AWS documentation on 2026-12-25.
 
 ## CL-0001 — E, C, B, A, D
+
+Firm part of the order: E and C come before B, B before A, and A before D. E before C is a judgment.
 
 AWS says to plan the migration before installing the replication agent, and to meet the network requirements before adding source servers. After the agent is installed the initial sync starts. You then launch test instances and run acceptance tests, wait for the cutover window, and launch the cutover instance.
 
@@ -21,7 +23,7 @@ Sources:
 - AWS Security Blog: what to do when you suspect a security event: https://aws.amazon.com/blogs/security/what-to-do-when-you-suspect-a-security-event-in-your-aws-account/
 - Knowledge Center: troubleshoot IAM account activity: https://aws.amazon.com/ru/premiumsupport/knowledge-center/troubleshoot-iam-account-activity/
 
-## CL-0003 — 5 (accepted: 4 to 6)
+## CL-0003 — 5 (accepted: 4 to 5)
 
 The reply gives the cause in plain words, the business impact, the next check, the two possible outcomes, what is unchanged, and a time for the next update. Updating the customer before they have to ask would be better still.
 
@@ -57,12 +59,13 @@ Sources:
 
 ## CL-0007 — A, B, C, D, E
 
-AWS splits a heterogeneous migration into schema conversion first, then data migration. The schema is created in the target before DMS copies data. A full load with ongoing change capture keeps the target in sync, the data is validated, and the cutover comes last.
+AWS splits a heterogeneous migration into schema conversion first, then data migration. The converted tables and primary keys are created in the target before DMS copies data. AWS says to add secondary indexes after the full load, foreign keys after the cached changes are applied, and triggers before the application cutover, so those are outside this ranking. A full load with ongoing change capture keeps the target in sync, the data is validated, and the cutover comes last.
 
 Sources:
 - AWS Database Blog: Oracle to Aurora PostgreSQL: https://aws.amazon.com/blogs/database/how-to-migrate-from-oracle-to-amazon-aurora-postgresql-using-aws-cloudformation-part-1/
 - AWS Database Blog: Oracle to PostgreSQL: https://aws.amazon.com/blogs/database/how-to-migrate-your-oracle-database-to-postgresql
 - Prescriptive Guidance: on-premises Oracle to Aurora PostgreSQL: https://docs.aws.amazon.com/prescriptive-guidance/latest/patterns/migrate-data-from-an-on-premises-oracle-database-to-aurora-postgresql.html
+- When can I add secondary objects to a target database during AWS DMS migration?: https://aws.amazon.com/premiumsupport/knowledge-center/dms-secondary-objects-target/
 
 ## CL-0008 — A, B, C
 
@@ -71,7 +74,7 @@ AWS documents scaling an Auto Scaling group on the SQS queue backlog per instanc
 Sources:
 - Scaling policy based on Amazon SQS: https://docs.aws.amazon.com/autoscaling/latest/userguide/as-using-sqs-queue.html
 
-## CL-0009 — 5 (accepted: 4 to 6)
+## CL-0009 — 5 (accepted: 4 to 5)
 
 A Site-to-Site VPN runs over the public internet, costs less and provisions faster, but its throughput and latency depend on internet conditions. AWS recommends a VPN as a cost-effective backup to a primary Direct Connect link. With only about 300 GB, this is a sound interim path. With a much larger volume, throughput would become the concern.
 
@@ -87,7 +90,7 @@ Sources:
 - CodeDeploy blue/green deployments for Amazon ECS: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/deployment-type-bluegreen.html
 - AWS News Blog: built-in blue/green deployments in Amazon ECS: https://aws.amazon.com/jp/blogs/aws/accelerate-safe-software-releases-with-new-built-in-blue-green-deployments-in-amazon-ecs/
 
-## CL-0011 — 1 (accepted: 0 to 2)
+## CL-0011 — 1 (accepted: 1 to 2)
 
 AWS recommends running EKS worker nodes and pods across multiple Availability Zones so one zone failure does not take the application down. A single zone saves some transfer cost and gives up that protection.
 
@@ -103,7 +106,7 @@ Sources:
 - Blocking public access to your Amazon S3 storage: https://docs.aws.amazon.com/AmazonS3/latest/dev/access-control-block-public-access.html
 - Configuring block public access settings for your account: https://docs.aws.amazon.com/AmazonS3/latest/userguide/configuring-block-public-access-account.html
 
-## CL-0013 — 5 (accepted: 4 to 6)
+## CL-0013 — 5 (accepted: 4 to 5)
 
 AWS says not to create root user access keys. If they exist, move the processes that use them to IAM roles with temporary credentials, and then delete the keys. AWS also recommends MFA for the root user.
 
@@ -133,19 +136,19 @@ A gives the cause in plain words, the status, a new date and a time of confirmat
 
 Sources: none (judgment question)
 
-## CL-0017 — 5 (accepted: 4 to 6)
+## CL-0017 — 5 (accepted: 4 to 5)
 
 You raise an issue outside your assignment, with evidence, and you leave the decision with the customer. This is initiative and ownership without acting beyond your authority. This is a judgment question with no AWS source.
 
 Sources: none (judgment question)
 
-## CL-0018 — 1 (accepted: 0 to 2)
+## CL-0018 — 1 (accepted: 1 to 2)
 
 Blaming the customer at 2 a.m. does not keep composure or build trust, even if the logs later support it. A better reply says you are looking into it and gives the time of the next update; the evidence is reviewed afterward. This is a judgment question with no AWS source.
 
 Sources: none (judgment question)
 
-## CL-0019 — B
+## CL-0019 — A
 
 AWS describes relocate as moving infrastructure from one environment to another when the cloud has equivalent mappings, for example moving a VMware software-defined data center to VMware Cloud on AWS. Refactor changes the application, repurchase replaces it with another product, and retire turns it off.
 
@@ -161,7 +164,7 @@ Sources:
 - AWS Transit Gateway (building a multi-VPC network): https://docs.aws.amazon.com/whitepapers/latest/building-scalable-secure-multi-vpc-network-infrastructure/transit-gateway.html
 - Well-Architected REL02-BP04: prefer hub-and-spoke: https://docs.aws.amazon.com/wellarchitected/latest/framework/rel_planning_network_topology_prefer_hub_and_spoke.html
 
-## CL-0021 — B
+## CL-0021 — D
 
 Gateway VPC endpoints give connectivity to S3 and DynamoDB without an internet gateway or NAT device, and AWS states there is no additional charge for gateway endpoints. Interface endpoints for S3 work too, but they have an hourly charge and a per-GB data-processing charge.
 
@@ -178,7 +181,7 @@ Sources:
 - Savings Plans types: https://docs.aws.amazon.com/savingsplans/latest/userguide/plan-types.html
 - Savings Plans pricing: https://aws.amazon.com/savingsplans/pricing/
 
-## CL-0023 — B
+## CL-0023 — C
 
 Failover routing sends traffic to a resource when it is healthy, and to a different resource when the first is unhealthy. It is how Route 53 is configured for active-passive failover. The health check on the primary record is what triggers the switch.
 
@@ -202,3 +205,4 @@ Sources:
 - Well-Architected SEC02-BP02: use temporary credentials: https://docs.aws.amazon.com/wellarchitected/latest/framework/sec_identities_unique.html
 - Well-Architected SEC03-BP09: share resources securely with a third party: https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/sec_permissions_share_securely_third_party.html
 - AWS Partner Network Blog: cross-account IAM roles: https://aws.amazon.com/blogs/apn/securely-accessing-customer-aws-accounts-with-cross-account-iam-roles
+
