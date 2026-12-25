@@ -18,3 +18,6 @@
 - Back pocket: after the online assessment is cleared, Vijay uploads his STAR stories to this repo.
 
 - 2026-12-24 note: the items above about invented customer situations and the ranking order are superseded by D2-D4 and D9-D11. Kept for reference, not deleted.
+
+- Back pocket (interview prep, after the online assessment): recall Question 2 (GuardDuty alert, key from an unusual country, build job). Vijay rated deactivate-then-review-CloudTrail a 4 because the customer must approve first as a consultant; AWS guidance: deactivate, do not delete, and decide in advance who approves disruptive actions. Help him turn it into an interview answer.
+- Question bank: Vijay answers batch 1 and reports disagreements; then batches 2 to 20 (CL-0026 to CL-0500), then the same for Azure and Google Cloud.

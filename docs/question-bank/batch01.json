@@ -1,0 +1,997 @@
+{
+ "bank": "cloud-interview-practice",
+ "batch": 1,
+ "schema_version": 1,
+ "rating_scale": "1 = very ineffective, 5 = very effective",
+ "questions": [
+  {
+   "id": "CL-0001",
+   "area": "Cloud Computing",
+   "topic": "Migration order",
+   "type": "ranking",
+   "difficulty": 2,
+   "intent": "Hybrid & Migration",
+   "tags": [
+    "migration",
+    "application-migration-service",
+    "rehost"
+   ],
+   "stem": "You are a consultant at a customer. The customer runs 40 application servers in its own data center. It must leave the data center within six months. The applications will not be changed. The business accepts a short outage only during one planned weekend. The team will use AWS Transform MGN (formerly AWS Application Migration Service) to move the servers as they are. Rank these five actions in the order they must be finished, first to last.",
+   "options": [
+    {
+     "key": "A",
+     "text": "Launch test instances from the replicated servers and test each application."
+    },
+    {
+     "key": "B",
+     "text": "Install the replication agent on the source servers and let continuous replication run."
+    },
+    {
+     "key": "C",
+     "text": "Set up network connectivity between the data center and the AWS account, and prepare the target network."
+    },
+    {
+     "key": "D",
+     "text": "Launch the cutover instances and redirect users to them during the planned weekend."
+    },
+    {
+     "key": "E",
+     "text": "Finish the list of servers and their dependencies, and group the servers into move groups."
+    }
+   ],
+   "answer": {
+    "order": [
+     "E",
+     "C",
+     "B",
+     "A",
+     "D"
+    ],
+    "firm": "E and C come before B, B before A, and A before D. E before C is a judgment."
+   },
+   "rationale": "AWS says to plan the migration before installing the replication agent, and to meet the network requirements before adding source servers. After the agent is installed the initial sync starts. You then launch test instances and run acceptance tests, wait for the cutover window, and launch the cutover instance.",
+   "sources": [
+    {
+     "title": "Migration workflow",
+     "url": "https://docs.aws.amazon.com/mgn/latest/ug/migration-workflow-gs.html"
+    },
+    {
+     "title": "Best practices",
+     "url": "https://docs.aws.amazon.com/mgn/latest/ug/best_practices_mgn.html"
+    },
+    {
+     "title": "Adding source servers",
+     "url": "https://docs.aws.amazon.com/es_es/mgn/latest/ug/adding-servers-gs.html"
+    },
+    {
+     "title": "AWS Application Migration Service is now AWS Transform MGN (Jun 8, 2026)",
+     "url": "https://aws.amazon.com/about-aws/whats-new/2026/06/aws-transform-mgn-rebrand/"
+    }
+   ]
+  },
+  {
+   "id": "CL-0002",
+   "area": "Information Security",
+   "topic": "Compromised access key",
+   "type": "rating",
+   "difficulty": 2,
+   "intent": "Security First",
+   "tags": [
+    "guardduty",
+    "iam",
+    "incident-response",
+    "cloudtrail"
+   ],
+   "stem": "You are a consultant at a customer. The customer's security team has given you access to their AWS account to help with an assessment. Amazon GuardDuty reports that the access key of an IAM user is being used from a country where the customer has no staff. The calls are made at night, and the key belongs to the customer's build job. You are the first person to see the finding. The customer's incident plan names you as an approved responder who may contain a compromised key.",
+   "action": "Deactivate the access key in IAM right away, without deleting it, and then review the CloudTrail events made with that key.",
+   "answer": {
+    "best": 4,
+    "tolerance": 1
+   },
+   "rationale": "AWS guidance is to contain quickly with steps you can reverse, and to deactivate rather than delete. Reviewing CloudTrail for what the key did is part of the same guidance. It is not a 5 because deactivating does not remove anything the attacker already created, and because a consultant does not own the account: the customer's security team should approve, since the key belongs to a live build job.",
+   "sources": [
+    {
+     "title": "GuardDuty: remediating compromised credentials",
+     "url": "https://docs.aws.amazon.com/guardduty/latest/ug/compromised-creds.html"
+    },
+    {
+     "title": "AWS Security Blog: what to do when you suspect a security event",
+     "url": "https://aws.amazon.com/blogs/security/what-to-do-when-you-suspect-a-security-event-in-your-aws-account/"
+    },
+    {
+     "title": "Knowledge Center: troubleshoot IAM account activity",
+     "url": "https://aws.amazon.com/ru/premiumsupport/knowledge-center/troubleshoot-iam-account-activity/"
+    }
+   ]
+  },
+  {
+   "id": "CL-0003",
+   "area": "Technical Communication",
+   "topic": "Explaining a delay",
+   "type": "rating",
+   "difficulty": 1,
+   "intent": "Customer communication",
+   "tags": [
+    "written-communication",
+    "migration",
+    "executive-update"
+   ],
+   "stem": "You are a consultant. A customer is moving 40 servers to AWS. The weekend cutover of the payroll servers is postponed, because the AWS copy of one database server is several hours behind the live server and payroll entries made in those hours could be lost. The team will check the copy again on Friday morning. Dana, the customer's finance vice president, is not technical and has just asked, \"Why is the payroll cutover postponed?\"",
+   "action": "Reply: \"Hi Dana, the cutover is postponed because the copy of one database server in AWS is several hours behind the live server. If we cut over now, payroll entries made in those hours could be lost. We will check the copy again on Friday morning. If it has caught up, we cut over next Saturday. The other servers keep their dates. I will send you an update by noon on Friday.\"",
+   "answer": {
+    "best": 5,
+    "tolerance": 1
+   },
+   "rationale": "The reply gives the cause in plain words, the business impact, the next check, the two possible outcomes, what is unchanged, and a time for the next update. Updating the customer before they have to ask would be better still.",
+   "sources": []
+  },
+  {
+   "id": "CL-0004",
+   "area": "Cloud Computing",
+   "topic": "Database availability",
+   "type": "ranking",
+   "difficulty": 2,
+   "intent": "Availability & Resilience",
+   "tags": [
+    "rds",
+    "multi-az",
+    "disaster-recovery"
+   ],
+   "stem": "You are a consultant at a customer. The customer's order application runs in one AWS Region. The web servers are in an Auto Scaling group across two Availability Zones behind an Application Load Balancer. The database is one Amazon RDS instance in a single Availability Zone, AZ-a. Last month AZ-a had an outage and the application was down for 40 minutes. The requirement: if one Availability Zone fails again, no committed order may be lost and recovery should happen automatically. Rank these four changes from the best fit to the worst.",
+   "options": [
+    {
+     "key": "A",
+     "text": "Convert the RDS database to a Multi-AZ deployment."
+    },
+    {
+     "key": "B",
+     "text": "Create a read replica of the database in another AWS Region."
+    },
+    {
+     "key": "C",
+     "text": "Take a daily snapshot of the database and copy it to another Region."
+    },
+    {
+     "key": "D",
+     "text": "Move the database to a larger instance class."
+    }
+   ],
+   "answer": {
+    "order": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ]
+   },
+   "rationale": "Multi-AZ keeps a synchronous standby in another Availability Zone and fails over automatically, with a recovery point of zero. A cross-Region replica uses asynchronous replication and is promoted manually. A snapshot restore is manual and holds data only up to the snapshot. A larger instance class does not add a second Availability Zone.",
+   "sources": [
+    {
+     "title": "RDS Multi-AZ",
+     "url": "https://aws.amazon.com/rds/features/multi-az"
+    },
+    {
+     "title": "RDS read replicas",
+     "url": "https://aws.amazon.com/rds/features/read-replicas/?nc1=h_ls"
+    },
+    {
+     "title": "AWS Database Blog: choose the right RDS deployment option",
+     "url": "https://aws.amazon.com/blogs/database/choose-the-right-amazon-rds-deployment-option-single-az-instance-multi-az-instance-or-multi-az-database-cluster"
+    },
+    {
+     "title": "AWS Prescriptive Guidance: RDS DR strategies",
+     "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/dr-standard-edition-amazon-rds/sites-strategies.html"
+    }
+   ]
+  },
+  {
+   "id": "CL-0005",
+   "area": "Information Security",
+   "topic": "HTTP request flood",
+   "type": "rating",
+   "difficulty": 2,
+   "intent": "Security First",
+   "tags": [
+    "waf",
+    "ddos",
+    "alb",
+    "rate-based-rule"
+   ],
+   "stem": "You are a consultant at a customer. The customer's on-call engineer is on a call with you and has approved you to make changes in their AWS account. The customer's public website runs on EC2 servers behind an Application Load Balancer. A sudden flood of HTTP requests, from many different IP addresses, each sending several hundred requests every five minutes, is making the site very slow for real customers. Normal traffic on this site has been steady for months, and no real customer sends more than about 100 requests per IP address in five minutes.",
+   "action": "Attach an AWS WAF web ACL with a rate-based rule to the load balancer. Set the limit at 300 requests per IP address in five minutes, which is above the highest normal rate, and set the rule to block.",
+   "answer": {
+    "best": 4,
+    "tolerance": 1
+   },
+   "rationale": "AWS strongly recommends rate-based rules in AWS WAF against HTTP request floods, and WAF can be attached to an Application Load Balancer. A rate-based rule counts requests per IP address over a trailing window (five minutes by default) and blocks IPs above the limit. Here each attacking IP is well above 300 and every real customer is below it, so the rule fits. It is not a 5 because an attacker who keeps each IP under the limit would pass, so more rules or CloudFront would be layered on.",
+   "sources": [
+    {
+     "title": "AWS WAF FAQ",
+     "url": "https://aws.amazon.com/waf/faqs/"
+    },
+    {
+     "title": "AWS WAF rate-based rules (DDoS resiliency whitepaper)",
+     "url": "https://docs.aws.amazon.com/whitepapers/latest/aws-best-practices-ddos-resiliency/aws-waf-rate-based-rules.html"
+    },
+    {
+     "title": "Rate-based rules and Shield Advanced",
+     "url": "https://docs.aws.amazon.com/waf/latest/developerguide/ddos-app-layer-rbr.html"
+    }
+   ]
+  },
+  {
+   "id": "CL-0006",
+   "area": "Cloud Computing",
+   "topic": "Archive storage class",
+   "type": "rating",
+   "difficulty": 2,
+   "intent": "Cost Optimization",
+   "tags": [
+    "s3",
+    "glacier",
+    "lifecycle"
+   ],
+   "stem": "You are a consultant at a customer. The customer stores about 200 TB of log files in Amazon S3 Standard. After 90 days the files are read only a few times a year, but when auditors ask, the customer must open a file within minutes. The customer wants lower storage cost.",
+   "action": "Add an S3 lifecycle rule that moves objects to S3 Glacier Flexible Retrieval after 90 days. When auditors ask, use the default (Standard) retrieval option.",
+   "answer": {
+    "best": 2,
+    "tolerance": 1
+   },
+   "rationale": "Glacier Flexible Retrieval standard retrievals typically finish in 3 to 5 hours. Expedited retrievals take 1 to 5 minutes but are a premium feature and may not be accepted in periods of high demand unless provisioned capacity is bought. S3 Glacier Instant Retrieval returns objects in milliseconds, has a 90-day minimum, and fits data read about once a quarter.",
+   "sources": [
+    {
+     "title": "S3 Glacier storage classes",
+     "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/glacier-storage-classes.html"
+    },
+    {
+     "title": "Archive retrieval options",
+     "url": "https://docs.aws.amazon.com/en_es/AmazonS3/latest/userguide/restoring-objects-retrieval-options.html"
+    },
+    {
+     "title": "AWS News Blog: S3 Glacier Flexible Retrieval restore times",
+     "url": "https://aws.amazon.com/blogs/aws/new-improve-amazon-s3-glacier-flexible-restore-time-by-up-to-85-using-standard-retrieval-tier-and-s3-batch-operations"
+    }
+   ]
+  },
+  {
+   "id": "CL-0007",
+   "area": "Cloud Computing",
+   "topic": "Database migration order",
+   "type": "ranking",
+   "difficulty": 2,
+   "intent": "Hybrid & Migration",
+   "tags": [
+    "dms",
+    "schema-conversion",
+    "aurora",
+    "oracle"
+   ],
+   "stem": "You are a consultant at a customer. The customer is moving an on-premises Oracle database to Amazon Aurora PostgreSQL. The application can stop for only a short time during the final switch. Rank these five actions from first to last.",
+   "options": [
+    {
+     "key": "A",
+     "text": "Convert the source schema with AWS DMS Schema Conversion (or AWS SCT) and review what could not be converted."
+    },
+    {
+     "key": "B",
+     "text": "Create the converted schema in the Aurora PostgreSQL target."
+    },
+    {
+     "key": "C",
+     "text": "Start an AWS DMS task that does a full load and then keeps copying ongoing changes."
+    },
+    {
+     "key": "D",
+     "text": "Validate the data while ongoing replication keeps the target close to the source."
+    },
+    {
+     "key": "E",
+     "text": "Stop writes on the source and point the application to the target."
+    }
+   ],
+   "answer": {
+    "order": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E"
+    ]
+   },
+   "rationale": "AWS splits a heterogeneous migration into schema conversion first, then data migration. The schema is created in the target before DMS copies data. A full load with ongoing change capture keeps the target in sync, the data is validated, and the cutover comes last.",
+   "sources": [
+    {
+     "title": "AWS Database Blog: Oracle to Aurora PostgreSQL",
+     "url": "https://aws.amazon.com/blogs/database/how-to-migrate-from-oracle-to-amazon-aurora-postgresql-using-aws-cloudformation-part-1/"
+    },
+    {
+     "title": "AWS Database Blog: Oracle to PostgreSQL",
+     "url": "https://aws.amazon.com/blogs/database/how-to-migrate-your-oracle-database-to-postgresql"
+    },
+    {
+     "title": "Prescriptive Guidance: on-premises Oracle to Aurora PostgreSQL",
+     "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/patterns/migrate-data-from-an-on-premises-oracle-database-to-aurora-postgresql.html"
+    }
+   ]
+  },
+  {
+   "id": "CL-0008",
+   "area": "Cloud Computing",
+   "topic": "Spiky workloads",
+   "type": "ranking",
+   "difficulty": 1,
+   "intent": "Scalability & Elasticity",
+   "tags": [
+    "sqs",
+    "auto-scaling",
+    "decoupling"
+   ],
+   "stem": "You are a consultant at a customer. The customer's order system receives short spikes that are ten times its normal load. No order may be lost, and the customer does not want to pay for peak capacity all day. Rank these three designs from the best fit to the worst.",
+   "options": [
+    {
+     "key": "A",
+     "text": "Put an Amazon SQS queue between the web tier and the processing servers, and scale the processing servers on the queue backlog."
+    },
+    {
+     "key": "B",
+     "text": "Run enough processing servers for the peak load, all day."
+    },
+    {
+     "key": "C",
+     "text": "Replace the processing servers with one much larger server."
+    }
+   ],
+   "answer": {
+    "order": [
+     "A",
+     "B",
+     "C"
+    ]
+   },
+   "rationale": "AWS documents scaling an Auto Scaling group on the SQS queue backlog per instance, which absorbs spikes without paying for peak all day. B meets the no-loss rule but pays for peak capacity all day. C has a capacity ceiling and a single point of failure.",
+   "sources": [
+    {
+     "title": "Scaling policy based on Amazon SQS",
+     "url": "https://docs.aws.amazon.com/autoscaling/latest/userguide/as-using-sqs-queue.html"
+    }
+   ]
+  },
+  {
+   "id": "CL-0009",
+   "area": "Cloud Computing",
+   "topic": "Interim connectivity",
+   "type": "rating",
+   "difficulty": 2,
+   "intent": "Hybrid & Migration",
+   "tags": [
+    "direct-connect",
+    "site-to-site-vpn",
+    "connectivity"
+   ],
+   "stem": "You are a consultant at a customer. The customer must start moving about 300 GB of data from its data center in two weeks. The customer has ordered an AWS Direct Connect connection, and the provider says it will be ready in eight weeks.",
+   "action": "Set up an AWS Site-to-Site VPN now and move the data over it. When Direct Connect is ready, move the traffic there and keep the VPN as a backup path.",
+   "answer": {
+    "best": 5,
+    "tolerance": 1
+   },
+   "rationale": "A Site-to-Site VPN runs over the public internet, costs less and provisions faster, but its throughput and latency depend on internet conditions. AWS recommends a VPN as a cost-effective backup to a primary Direct Connect link. With only about 300 GB, this is a sound interim path. With a much larger volume, throughput would become the concern.",
+   "sources": [
+    {
+     "title": "Well-Architected REL02-BP02",
+     "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/rel02-bp02.md"
+    },
+    {
+     "title": "Direct Connect resiliency recommendations",
+     "url": "https://aws.amazon.com/directconnect/resiliency-recommendation"
+    }
+   ]
+  },
+  {
+   "id": "CL-0010",
+   "area": "Cloud Computing",
+   "topic": "Release method",
+   "type": "ranking",
+   "difficulty": 2,
+   "intent": "Deployment & Change",
+   "tags": [
+    "ecs",
+    "blue-green",
+    "rollback"
+   ],
+   "stem": "You are a consultant at a customer. The customer runs a web service on Amazon ECS. It needs zero downtime during releases, and a bad release must be reversible as fast as possible. Rank these three release methods from the best fit to the worst.",
+   "options": [
+    {
+     "key": "A",
+     "text": "Blue/green deployment: start the new version beside the old one, shift traffic to it, and keep the old version ready."
+    },
+    {
+     "key": "B",
+     "text": "Rolling update: replace the running tasks gradually in place."
+    },
+    {
+     "key": "C",
+     "text": "Stop all running tasks, deploy the new version, and start it again."
+    }
+   ],
+   "answer": {
+    "order": [
+     "A",
+     "B",
+     "C"
+    ]
+   },
+   "rationale": "In blue/green the old version keeps running, so a rollback shifts traffic back to it almost at once. A rolling update replaces tasks in place, so once they are replaced there is no old version running to switch back to; that is reasoning, not an AWS statement. Stopping all tasks causes downtime by definition.",
+   "sources": [
+    {
+     "title": "CodeDeploy blue/green deployments for Amazon ECS",
+     "url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/deployment-type-bluegreen.html"
+    },
+    {
+     "title": "AWS News Blog: built-in blue/green deployments in Amazon ECS",
+     "url": "https://aws.amazon.com/jp/blogs/aws/accelerate-safe-software-releases-with-new-built-in-blue-green-deployments-in-amazon-ecs/"
+    }
+   ]
+  },
+  {
+   "id": "CL-0011",
+   "area": "Cloud Computing",
+   "topic": "Kubernetes node placement",
+   "type": "rating",
+   "difficulty": 1,
+   "intent": "Availability & Resilience",
+   "tags": [
+    "eks",
+    "availability-zones",
+    "kubernetes"
+   ],
+   "stem": "You are a consultant at a customer. The customer is moving a production application from EC2 to Amazon EKS.",
+   "action": "Place all EKS worker nodes in a single Availability Zone to lower data transfer cost.",
+   "answer": {
+    "best": 1,
+    "tolerance": 1
+   },
+   "rationale": "AWS recommends running EKS worker nodes and pods across multiple Availability Zones so one zone failure does not take the application down. A single zone saves some transfer cost and gives up that protection.",
+   "sources": [
+    {
+     "title": "EKS data plane best practices",
+     "url": "https://docs.aws.amazon.com/eks/latest/best-practices/data-plane.html"
+    },
+    {
+     "title": "EKS zonal shift",
+     "url": "https://docs.aws.amazon.com/he_il/eks/latest/userguide/zone-shift.html"
+    }
+   ]
+  },
+  {
+   "id": "CL-0012",
+   "area": "Information Security",
+   "topic": "Public S3 buckets",
+   "type": "rating",
+   "difficulty": 2,
+   "intent": "Security First",
+   "tags": [
+    "s3",
+    "block-public-access",
+    "data-exposure"
+   ],
+   "stem": "You are a consultant at a customer. A review shows public buckets in three of the customer's AWS accounts. One bucket serves a public website directly, and the owners of the others are unknown. The customer's security team has approved changes.",
+   "action": "Turn on all four S3 Block Public Access settings at the account level in the three accounts right away, without first checking which buckets must stay public.",
+   "answer": {
+    "best": 2,
+    "tolerance": 1
+   },
+   "rationale": "Turning on all four account-level settings is what AWS recommends. AWS also says to verify that your applications will work without public access first, and to customize the settings if you must keep some public access, such as a static website. Account-level settings override individual objects, so the website bucket would stop working.",
+   "sources": [
+    {
+     "title": "Blocking public access to your Amazon S3 storage",
+     "url": "https://docs.aws.amazon.com/AmazonS3/latest/dev/access-control-block-public-access.html"
+    },
+    {
+     "title": "Configuring block public access settings for your account",
+     "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/configuring-block-public-access-account.html"
+    }
+   ]
+  },
+  {
+   "id": "CL-0013",
+   "area": "Information Security",
+   "topic": "Root user",
+   "type": "rating",
+   "difficulty": 1,
+   "intent": "Security First",
+   "tags": [
+    "iam",
+    "root-user",
+    "mfa",
+    "access-keys"
+   ],
+   "stem": "You are a consultant at a customer. An audit of the customer's AWS account finds that the root user has an access key and has no multi-factor authentication (MFA).",
+   "action": "Turn on MFA for the root user. Then find the processes that use the root access key, move them to IAM roles, and delete the key.",
+   "answer": {
+    "best": 5,
+    "tolerance": 1
+   },
+   "rationale": "AWS says not to create root user access keys. If they exist, move the processes that use them to IAM roles with temporary credentials, and then delete the keys. AWS also recommends MFA for the root user.",
+   "sources": [
+    {
+     "title": "Root user best practices",
+     "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/root-user-best-practices.html"
+    },
+    {
+     "title": "Well-Architected SEC01-BP02",
+     "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/sec_securely_operate_aws_account.html"
+    }
+   ]
+  },
+  {
+   "id": "CL-0014",
+   "area": "Information Security",
+   "topic": "Encryption key control",
+   "type": "rating",
+   "difficulty": 2,
+   "intent": "Data Strategy",
+   "tags": [
+    "s3",
+    "kms",
+    "sse-kms",
+    "audit"
+   ],
+   "stem": "You are a consultant at a customer. The customer's rule: it must control who can decrypt its S3 data, and it must be able to audit each use of the key.",
+   "action": "Keep the S3 default encryption (SSE-S3) and add a bucket policy that limits who can read the objects.",
+   "answer": {
+    "best": 2,
+    "tolerance": 1
+   },
+   "rationale": "SSE-S3 is the default and S3 manages its keys. SSE-KMS gives separate permissions for using the key, your own key policies, and tracking in CloudTrail. A bucket policy limits who reads the objects, but it does not give the customer control or an audit trail for each use of the key.",
+   "sources": [
+    {
+     "title": "Using SSE-KMS",
+     "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingKMSEncryption.html"
+    },
+    {
+     "title": "S3 encrypts new objects by default",
+     "url": "https://aws.amazon.com/ru/blogs/aws/amazon-s3-encrypts-new-objects-by-default/"
+    },
+    {
+     "title": "Protecting data with server-side encryption",
+     "url": "https://docs.aws.amazon.com/AmazonS3/latest/dev/serv-side-encryption.html"
+    }
+   ]
+  },
+  {
+   "id": "CL-0015",
+   "area": "Technical Communication",
+   "topic": "Cost justification",
+   "type": "rating",
+   "difficulty": 1,
+   "intent": "Customer communication",
+   "tags": [
+    "written-communication",
+    "multi-az",
+    "executive-update"
+   ],
+   "stem": "You are a consultant. The customer's finance vice president is not technical and asks, \"Why do you recommend Multi-AZ for the database? It costs more.\"",
+   "action": "Reply: \"Because Multi-AZ gives a synchronous standby in another Availability Zone with automatic failover, so the RPO is zero. Single-AZ cannot offer that.\"",
+   "answer": {
+    "best": 2,
+    "tolerance": 1
+   },
+   "rationale": "The statement is accurate: a Multi-AZ instance failover has a recovery point of zero. But it uses terms a finance vice president does not know, and it does not answer the question about cost. A better reply would say what the downtime cost the customer last time and what the extra cost buys.",
+   "sources": [
+    {
+     "title": "AWS Database Blog: choose the right RDS deployment option",
+     "url": "https://aws.amazon.com/blogs/database/choose-the-right-amazon-rds-deployment-option-single-az-instance-multi-az-instance-or-multi-az-database-cluster"
+    }
+   ]
+  },
+  {
+   "id": "CL-0016",
+   "area": "Technical Communication",
+   "topic": "Replying to a missed milestone",
+   "type": "ranking",
+   "difficulty": 1,
+   "intent": "Customer communication",
+   "tags": [
+    "written-communication",
+    "executive-update"
+   ],
+   "stem": "You are a consultant. A customer director who is not technical writes, \"Your team missed the milestone. What happened?\" Rank these three replies from best to worst.",
+   "options": [
+    {
+     "key": "A",
+     "text": "\"The milestone slipped by three days because the test environment was not ready. The test environment is ready now. The new date is Thursday, and I will confirm by Wednesday noon.\""
+    },
+    {
+     "key": "B",
+     "text": "\"The milestone slipped because the CI runner pool lacked capacity. Runners were added and the new date is Thursday.\""
+    },
+    {
+     "key": "C",
+     "text": "\"We are looking into it and will get back to you soon.\""
+    }
+   ],
+   "answer": {
+    "order": [
+     "A",
+     "B",
+     "C"
+    ]
+   },
+   "rationale": "A gives the cause in plain words, the status, a new date and a time of confirmation. B gives a cause and a date but in terms the director may not know, and no time of next update. C gives no facts at all, so it is last.",
+   "sources": []
+  },
+  {
+   "id": "CL-0017",
+   "area": "Workstyles",
+   "topic": "Initiative",
+   "type": "rating",
+   "difficulty": 1,
+   "intent": "Initiative",
+   "tags": [
+    "ownership",
+    "initiative",
+    "backups"
+   ],
+   "stem": "You are a consultant. While you work on a different task in a customer's account, you notice that automatic backups are turned off on a production database. Backups are not part of your assignment.",
+   "action": "Tell the customer's engineer the same day, with the evidence, and offer to turn the backups on if they approve.",
+   "answer": {
+    "best": 5,
+    "tolerance": 1
+   },
+   "rationale": "You raise an issue outside your assignment, with evidence, and you leave the decision with the customer. This is initiative and ownership without acting beyond your authority. This is a judgment question with no AWS source.",
+   "sources": []
+  },
+  {
+   "id": "CL-0018",
+   "area": "Workstyles",
+   "topic": "Composure",
+   "type": "rating",
+   "difficulty": 1,
+   "intent": "Composure",
+   "tags": [
+    "composure",
+    "customer-escalation",
+    "trust"
+   ],
+   "stem": "You are a consultant. At 2 a.m. the customer's director writes an angry message: the application you migrated is down.",
+   "action": "Reply right away that the outage is not your team's fault, because the logs show that the customer's application team changed a setting yesterday.",
+   "answer": {
+    "best": 1,
+    "tolerance": 1
+   },
+   "rationale": "Blaming the customer at 2 a.m. does not keep composure or build trust, even if the logs later support it. A better reply says you are looking into it and gives the time of the next update; the evidence is reviewed afterward. This is a judgment question with no AWS source.",
+   "sources": []
+  },
+  {
+   "id": "CL-0019",
+   "area": "Cloud Computing",
+   "topic": "Migration strategy",
+   "type": "single",
+   "difficulty": 1,
+   "intent": "Hybrid & Migration",
+   "tags": [
+    "7-rs",
+    "relocate",
+    "vmware"
+   ],
+   "stem": "You are a consultant at a customer. The customer runs hundreds of VMware virtual machines in its own data center. It wants to move them to AWS with no change to the virtual machines or to the tools its team already uses. Which migration strategy fits best?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Refactor"
+    },
+    {
+     "key": "B",
+     "text": "Relocate"
+    },
+    {
+     "key": "C",
+     "text": "Repurchase"
+    },
+    {
+     "key": "D",
+     "text": "Retire"
+    }
+   ],
+   "answer": {
+    "key": "B"
+   },
+   "rationale": "AWS describes relocate as moving infrastructure from one environment to another when the cloud has equivalent mappings, for example moving a VMware software-defined data center to VMware Cloud on AWS. Refactor changes the application, repurchase replaces it with another product, and retire turns it off.",
+   "sources": [
+    {
+     "title": "What is a cloud migration strategy (the 7 Rs)",
+     "url": "https://aws.amazon.com/what-is/cloud-migration-strategy"
+    },
+    {
+     "title": "Prescriptive Guidance: about the migration strategies",
+     "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/large-migration-guide/migration-strategies.html"
+    }
+   ]
+  },
+  {
+   "id": "CL-0020",
+   "area": "Cloud Computing",
+   "topic": "Connecting many VPCs",
+   "type": "single",
+   "difficulty": 1,
+   "intent": "Governance & Scale",
+   "tags": [
+    "transit-gateway",
+    "vpc-peering",
+    "networking"
+   ],
+   "stem": "You are a consultant at a customer. The customer has 40 VPCs in one Region and an on-premises network. Today the VPCs are linked with peering connections, and adding a new VPC takes days of routing work. The customer wants simple, central routing between all of them. Which option fits best?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Add more VPC peering connections until every VPC is linked to every other."
+    },
+    {
+     "key": "B",
+     "text": "Use AWS Transit Gateway as a central hub and attach each VPC and the on-premises link to it."
+    },
+    {
+     "key": "C",
+     "text": "Build a transit VPC with third-party VPN appliances."
+    },
+    {
+     "key": "D",
+     "text": "Give every VPC an internet gateway and use public IP addresses between them."
+    }
+   ],
+   "answer": {
+    "key": "B"
+   },
+   "rationale": "Transit Gateway provides a hub-and-spoke design for connecting VPCs and on-premises networks as a managed service, with no VPN overlay or third-party appliances needed, and it can connect thousands of VPCs. The AWS Well-Architected guidance lists using VPC peering to connect more than two VPCs as an anti-pattern.",
+   "sources": [
+    {
+     "title": "AWS Transit Gateway (building a multi-VPC network)",
+     "url": "https://docs.aws.amazon.com/whitepapers/latest/building-scalable-secure-multi-vpc-network-infrastructure/transit-gateway.html"
+    },
+    {
+     "title": "Well-Architected REL02-BP04: prefer hub-and-spoke",
+     "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/rel_planning_network_topology_prefer_hub_and_spoke.html"
+    }
+   ]
+  },
+  {
+   "id": "CL-0021",
+   "area": "Cloud Computing",
+   "topic": "Private access to S3",
+   "type": "single",
+   "difficulty": 1,
+   "intent": "Cost Optimization",
+   "tags": [
+    "vpc-endpoint",
+    "s3",
+    "nat-gateway"
+   ],
+   "stem": "You are a consultant at a customer. EC2 instances in a private subnet must read objects in an Amazon S3 bucket in the same Region. The subnet has no route to an internet gateway, and the customer wants no NAT gateway and no extra charge for the connection. Which option fits best?",
+   "options": [
+    {
+     "key": "A",
+     "text": "A NAT gateway in a public subnet."
+    },
+    {
+     "key": "B",
+     "text": "A gateway VPC endpoint for Amazon S3."
+    },
+    {
+     "key": "C",
+     "text": "An interface VPC endpoint for Amazon S3."
+    },
+    {
+     "key": "D",
+     "text": "An internet gateway attached to the private subnet."
+    }
+   ],
+   "answer": {
+    "key": "B"
+   },
+   "rationale": "Gateway VPC endpoints give connectivity to S3 and DynamoDB without an internet gateway or NAT device, and AWS states there is no additional charge for gateway endpoints. Interface endpoints for S3 work too, but they have an hourly charge and a per-GB data-processing charge.",
+   "sources": [
+    {
+     "title": "Gateway endpoints",
+     "url": "https://docs.aws.amazon.com/AmazonVPC/latest/UserGuide/vpce-gateway.html"
+    },
+    {
+     "title": "Gateway endpoints for Amazon S3",
+     "url": "https://docs.aws.amazon.com/vpc/latest/privatelink/vpc-endpoints-s3.html"
+    },
+    {
+     "title": "AWS Startup Security Baseline: VPC endpoints",
+     "url": "https://docs.aws.amazon.com/id_id/prescriptive-guidance/latest/aws-startup-security-baseline/wkld-12.html"
+    }
+   ]
+  },
+  {
+   "id": "CL-0022",
+   "area": "Cloud Computing",
+   "topic": "Commitment discounts",
+   "type": "single",
+   "difficulty": 2,
+   "intent": "Cost Optimization",
+   "tags": [
+    "savings-plans",
+    "fargate",
+    "ec2"
+   ],
+   "stem": "You are a consultant at a customer. The customer has steady compute spend. Over the next year it will move some workloads from EC2 to AWS Fargate and change instance families. It wants a commitment discount that keeps applying through those changes. Which option fits best?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Standard Reserved Instances for the current instance family."
+    },
+    {
+     "key": "B",
+     "text": "An EC2 Instance Savings Plan for the current instance family."
+    },
+    {
+     "key": "C",
+     "text": "A Compute Savings Plan."
+    },
+    {
+     "key": "D",
+     "text": "Spot Instances for all workloads."
+    }
+   ],
+   "answer": {
+    "key": "C"
+   },
+   "rationale": "Compute Savings Plans apply to EC2 usage regardless of instance family, size, Region, operating system or tenancy, and also to Fargate and Lambda usage. An EC2 Instance Savings Plan is tied to an instance family in a Region. Spot Instances are a different pricing model and not a commitment discount.",
+   "sources": [
+    {
+     "title": "Savings Plans types",
+     "url": "https://docs.aws.amazon.com/savingsplans/latest/userguide/plan-types.html"
+    },
+    {
+     "title": "Savings Plans pricing",
+     "url": "https://aws.amazon.com/savingsplans/pricing/"
+    }
+   ]
+  },
+  {
+   "id": "CL-0023",
+   "area": "Cloud Computing",
+   "topic": "DNS failover",
+   "type": "single",
+   "difficulty": 1,
+   "intent": "Availability & Resilience",
+   "tags": [
+    "route-53",
+    "failover-routing",
+    "health-checks"
+   ],
+   "stem": "You are a consultant at a customer. An application runs in two Regions: the primary Region serves all users, and the second Region stands by. The customer wants Amazon Route 53 to send users to the standby Region only when the primary fails its health check. Which routing policy fits best?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Weighted routing, 50 percent to each Region."
+    },
+    {
+     "key": "B",
+     "text": "Failover routing with a health check on the primary record."
+    },
+    {
+     "key": "C",
+     "text": "Geolocation routing by user country."
+    },
+    {
+     "key": "D",
+     "text": "Simple routing with both addresses in one record."
+    }
+   ],
+   "answer": {
+    "key": "B"
+   },
+   "rationale": "Failover routing sends traffic to a resource when it is healthy, and to a different resource when the first is unhealthy. It is how Route 53 is configured for active-passive failover. The health check on the primary record is what triggers the switch.",
+   "sources": [
+    {
+     "title": "Failover routing",
+     "url": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy-failover.html"
+    },
+    {
+     "title": "Active-active and active-passive failover",
+     "url": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/dns-failover-types.html"
+    }
+   ]
+  },
+  {
+   "id": "CL-0024",
+   "area": "Cloud Computing",
+   "topic": "DynamoDB capacity mode",
+   "type": "single",
+   "difficulty": 1,
+   "intent": "Scalability & Elasticity",
+   "tags": [
+    "dynamodb",
+    "on-demand",
+    "capacity-planning"
+   ],
+   "stem": "You are a consultant at a customer. A new mobile game backend uses Amazon DynamoDB. Its traffic is unknown and spikes without warning after promotions. The team wants as little capacity planning as possible. Which capacity mode fits best?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Provisioned capacity, set to the expected average."
+    },
+    {
+     "key": "B",
+     "text": "On-demand capacity."
+    },
+    {
+     "key": "C",
+     "text": "Provisioned capacity, set to the expected maximum."
+    },
+    {
+     "key": "D",
+     "text": "Move the data to a single large database server."
+    }
+   ],
+   "answer": {
+    "key": "B"
+   },
+   "rationale": "AWS recommends on-demand mode for new applications, unknown workloads, and unpredictable traffic with spikes. Provisioned mode suits steady, predictable traffic and needs monitoring to avoid over or under provisioning.",
+   "sources": [
+    {
+     "title": "Evaluate your DynamoDB table's capacity mode",
+     "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/CostOptimization_TableCapacityMode.html"
+    },
+    {
+     "title": "AWS Database Blog: choose the right throughput strategy",
+     "url": "https://aws.amazon.com/blogs/database/choose-the-right-throughput-strategy-for-amazon-dynamodb-applications"
+    }
+   ]
+  },
+  {
+   "id": "CL-0025",
+   "area": "Information Security",
+   "topic": "Cross-account access",
+   "type": "single",
+   "difficulty": 2,
+   "intent": "Security First",
+   "tags": [
+    "iam-roles",
+    "sts",
+    "cross-account",
+    "temporary-credentials"
+   ],
+   "stem": "You are a consultant at a customer. A build system in account A must deploy resources into account B. A team member proposes creating an IAM user in account B and storing its access key in account A's build configuration. Which approach does AWS guidance favor?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Do as proposed, and rotate the access key once a year."
+    },
+    {
+     "key": "B",
+     "text": "Create an IAM role in account B that trusts account A, and have the build system assume the role to get temporary credentials."
+    },
+    {
+     "key": "C",
+     "text": "Share the root user credentials of account B with the build system."
+    },
+    {
+     "key": "D",
+     "text": "Make the deployment target publicly accessible so no credentials are needed."
+    }
+   ],
+   "answer": {
+    "key": "B"
+   },
+   "rationale": "AWS recommends temporary credentials instead of long-term access keys, and recommends cross-account roles instead of access keys for cross-account access. The build system calls the AssumeRole API in AWS STS for the role in account B.",
+   "sources": [
+    {
+     "title": "Well-Architected SEC02-BP02: use temporary credentials",
+     "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/sec_identities_unique.html"
+    },
+    {
+     "title": "Well-Architected SEC03-BP09: share resources securely with a third party",
+     "url": "https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/sec_permissions_share_securely_third_party.html"
+    },
+    {
+     "title": "AWS Partner Network Blog: cross-account IAM roles",
+     "url": "https://aws.amazon.com/blogs/apn/securely-accessing-customer-aws-accounts-with-cross-account-iam-roles"
+    }
+   ]
+  }
+ ]
+}
